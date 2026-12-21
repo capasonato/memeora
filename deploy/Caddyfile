@@ -1,0 +1,10 @@
+# Replace getmemora.de with the domain that was actually registered.
+# Caddy obtains and renews the TLS certificate automatically, which the guest
+# recorder depends on: browsers only grant microphone access on HTTPS.
+getmemora.de, www.getmemora.de {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+	request_body {
+		max_size 32MB
+	}
+}

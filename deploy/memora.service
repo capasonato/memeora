@@ -1,0 +1,36 @@
+[Unit]
+Description=Memora audio guestbook
+After=network.target
+
+[Service]
+Type=simple
+User=memora
+WorkingDirectory=/opt/memora
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=MEMORA_DATA=/var/lib/memora
+Environment=MEMORA_BASE_URL=https://getmemora.de
+# Billing and partners. off = nothing is charged (development); manual = bank transfer.
+Environment=MEMORA_BILLING_MODE=manual
+Environment=MEMORA_PAYMENTS_PROVIDER=manual
+#Environment=MEMORA_ADMIN_EMAIL=you@example.com
+#Environment=MEMORA_BANK_HOLDER=
+#Environment=MEMORA_BANK_IBAN=
+#Environment=MEMORA_BANK_BIC=
+# Dial-in phone line (Twilio). Uncomment once the account exists.
+#Environment=MEMORA_TWILIO_SID=AC...
+#Environment=MEMORA_TWILIO_KEY=SK...
+#Environment=MEMORA_TWILIO_SECRET=...
+#Environment=MEMORA_TWILIO_AUTH_TOKEN=...
+#Environment=MEMORA_DIALIN_NUMBER=+4930...
+#Environment=MEMORA_DIALIN_LANG=de-DE
+ExecStart=/usr/bin/node /opt/memora/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/memora
+
+[Install]
+WantedBy=multi-user.target
